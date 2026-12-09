@@ -1,85 +1,174 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1224">
-<meta name="description" content="Your personal AI workforce workspace">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>AI Mini Office</title>
 <style>
-:root{--bg:#0b1224;--panel:#121d34;--panel2:#182743;--line:#263957;--text:#edf4ff;--muted:#9aacc8;--blue:#58a6ff;--cyan:#53d7e8;--green:#55d6a0;--orange:#ffbf69}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17345a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#2868b8,#53d7e8);display:grid;place-items:center;font-size:23px}.brand h1{font-size:18px;margin:0}.brand small,.muted{color:var(--muted)}.pill{border:1px solid #27634f;color:var(--green);background:#12352e;padding:6px 10px;border-radius:99px;font-size:12px}
-h2{font-size:22px;margin:4px 0}.sub{color:var(--muted);margin:0 0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat,.panel,.worker{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px}.stat{padding:14px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}.panel{padding:16px;margin:14px 0}.panel h3{margin:0 0 12px;font-size:16px}.workers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.worker{padding:12px;display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:13px;background:#203b60;display:grid;place-items:center;font-size:22px;flex-shrink:0}.worker b{display:block}.worker small{color:var(--muted)}.tag{font-size:10px;color:var(--cyan);border:1px solid #28556b;padding:3px 6px;border-radius:8px;margin-left:5px}
-label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0c172b;color:var(--text);font:inherit}button{border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(135deg,#2878d0,#2aa9bc);color:white;font-weight:650;font-size:14px;cursor:pointer}button.secondary{background:#243753;border:1px solid #38516f}button:active{transform:scale(.98)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.task{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.task:first-of-type{border-top:0}.task small{display:block;color:var(--muted);margin-top:4px}.status{font-size:11px;border-radius:99px;padding:5px 8px;background:#253955;color:#cfe2ff;white-space:nowrap}.empty{color:var(--muted);padding:12px 0}.notice{font-size:12px;color:var(--orange);line-height:1.5}.chatrow{display:flex;gap:8px}.chatrow input{flex:1}.foot{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(min-width:700px){.workers{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.wrap{padding:13px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}.pill{font-size:10px}}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#182438;border-bottom:1px solid #30415b}
+h1{margin:0;font-size:24px}
+header p{color:#a9b8d0;margin:8px 0 0}
+main{max-width:950px;margin:auto;padding:16px}
+section{background:#182438;border:1px solid #30415b;border-radius:14px;padding:16px;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 8px}
+.stats,.workers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat,.worker{background:#223149;padding:12px;border-radius:10px}
+.stat strong{display:block;font-size:23px;margin-top:5px}
+.worker small,.muted{color:#a9b8d0}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+button{border:0;border-radius:9px;padding:11px 13px;background:#4c83ee;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#344761}
+button.danger{background:#963f50}
+.nav button{padding:12px 5px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;border-radius:9px;border:1px solid #465b78;background:#101b2b;color:white;font:inherit}
+textarea{min-height:130px;resize:vertical}
+label{font-size:13px;color:#c1cee2}
+.task,.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#223149;padding:12px;border-radius:10px;margin:9px 0}
+.task small,.entry small{display:block;color:#a9b8d0;margin-top:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px;font-size:12px}
+.empty{color:#a9b8d0;padding:14px;text-align:center}
+.notice{background:#243b52;padding:12px;border-radius:9px;color:#d5e4ff;font-size:13px;line-height:1.5}
+.hidden{display:none}
+footer{text-align:center;color:#91a3bd;font-size:12px;padding:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}.workers{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
- <div class="brand"><div class="logo">🤖</div><div><h1>AI MINI OFFICE</h1><small>Your personal AI workforce</small></div></div>
- <span class="pill">● FREE MODE</span>
+<header>
+<h1>🏢 AI MINI OFFICE</h1>
+<p>Hybrid workspace · Free local mode</p>
 </header>
-<h2>CEO Dashboard</h2><p class="sub">Welcome, CEO. Your office workspace is ready.</p>
-<section class="stats">
- <div class="stat"><strong id="workerCount">7</strong><span>Planned employees</span></div>
- <div class="stat"><strong id="taskCount">0</strong><span>Total tasks</span></div>
- <div class="stat"><strong id="doneCount">0</strong><span>Completed tasks</span></div>
-</section>
-<section class="panel">
- <h3>🏢 Departments & Employees</h3>
- <div class="workers">
-  <div class="worker"><div class="avatar">🧭</div><div><b>Alex <span class="tag">MANAGER</span></b><small>Coordinates your team</small></div></div>
-  <div class="worker"><div class="avatar">🎬</div><div><b>Pixel</b><small>Video planning & prompts</small></div></div>
-  <div class="worker"><div class="avatar">🎨</div><div><b>Nova</b><small>Images & visual design</small></div></div>
-  <div class="worker"><div class="avatar">🔬</div><div><b>Einstein</b><small>Research & fact checking</small></div></div>
-  <div class="worker"><div class="avatar">✍️</div><div><b>Scripty</b><small>Scripts & storytelling</small></div></div>
-  <div class="worker"><div class="avatar">✂️</div><div><b>Cutter</b><small>Editing plans</small></div></div>
-  <div class="worker"><div class="avatar">📈</div><div><b>Max</b><small>Marketing & publishing plans</small></div></div>
- </div>
-</section>
-<section class="panel">
- <h3>💬 CEO Command Center</h3>
- <p class="muted" style="font-size:13px">Write an instruction to create a task for your team.</p>
- <label for="command">Your instruction</label>
- <div class="chatrow"><input id="command" placeholder="e.g. Research solar power ideas"><button onclick="quickTask()">Send</button></div>
- <p class="notice">Demo mode: Alex can organize tasks locally, but does not yet have a connected AI brain.</p>
-</section>
-<section class="panel">
- <h3>📋 Assign a task</h3>
- <label for="taskName">Task description</label><input id="taskName" placeholder="What needs to be done?">
- <div class="formgrid">
-  <div><label for="assignee">Assign to</label><select id="assignee"><option>Alex</option><option>Pixel</option><option>Nova</option><option>Einstein</option><option>Scripty</option><option>Cutter</option><option>Max</option></select></div>
-  <div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
- </div>
- <div class="actions"><button onclick="addTask()">＋ Create task</button><button class="secondary" onclick="clearDone()">Clear completed</button></div>
-</section>
-<section class="panel">
- <h3>🗂️ Project task board</h3><div id="tasks"><div class="empty">No tasks yet. Create your first task above.</div></div>
-</section>
-<section class="panel">
- <h3>🔐 Free-mode promise</h3>
- <p class="notice">This prototype stores tasks on this device using browser storage. It does not send your data to a server, call paid APIs, publish videos, or make purchases.</p>
-</section>
-<div class="foot">AI MINI OFFICE · Prototype v0.1 · Local device workspace</div>
+<main>
+<div class="stats">
+<div class="stat">Employees<strong>7</strong></div>
+<div class="stat">Total Tasks<strong id="taskCount">0</strong></div>
+<div class="stat">Completed<strong id="doneCount">0</strong></div>
 </div>
+
+<div class="nav">
+<button onclick="showPage('dashboard')">🏠 Home</button>
+<button onclick="showPage('tasksPage')">📋 Tasks</button>
+<button onclick="showPage('libraryPage')">📚 Library</button>
+</div>
+
+<div id="dashboard">
+<section>
+<h2>👥 My AI Employees</h2>
+<div class="workers">
+<div class="worker"><h3>👨‍💼 Alex</h3><small>Manager</small></div>
+<div class="worker"><h3>🎬 Pixel</h3><small>Video planning</small></div>
+<div class="worker"><h3>🎨 Nova</h3><small>Visual design</small></div>
+<div class="worker"><h3>🔬 Einstein</h3><small>Research</small></div>
+<div class="worker"><h3>✍️ Scripty</h3><small>Scripts and stories</small></div>
+<div class="worker"><h3>✂️ Cutter</h3><small>Editing plans</small></div>
+<div class="worker"><h3>📢 Max</h3><small>Marketing</small></div>
+</div>
+</section>
+<section>
+<h2>🧠 CEO Command Center</h2>
+<p class="muted">Type an instruction to organize it as a task.</p>
+<input id="command" placeholder="Example: Research science video ideas">
+<button onclick="quickTask()">Send to Alex</button>
+<p class="notice">Demo mode: employees organize tasks using simple rules. They are not connected to a real AI service yet.</p>
+</section>
+</div>
+
+<div id="tasksPage" class="hidden">
+<section>
+<h2>📋 Project Task Board</h2>
+<label>Task name</label>
+<input id="taskName" placeholder="Enter your task">
+<label>Assign to</label>
+<select id="assignee">
+<option>Alex</option><option>Pixel</option><option>Nova</option>
+<option>Einstein</option><option>Scripty</option><option>Cutter</option><option>Max</option>
+</select>
+<label>Priority</label>
+<select id="priority">
+<option>Normal</option><option>High</option><option>Urgent</option>
+</select>
+<button onclick="addTask()">Create Task</button>
+<button class="secondary" onclick="clearDone()">Clear completed</button>
+<div id="tasks"></div>
+</section>
+</div>
+
+<div id="libraryPage" class="hidden">
+<section>
+<h2>📚 My AI Library</h2>
+<p class="muted">Save research, notes, scripts, prompts and ideas here.</p>
+<label>Title</label>
+<input id="libTitle" placeholder="Example: My first research">
+<label>Category</label>
+<select id="libCategory">
+<option>Research</option><option>Business Ideas</option>
+<option>Scripts</option><option>Image Prompts</option>
+<option>Education</option><option>Projects</option>
+<option>Documents</option><option>Other</option>
+</select>
+<label>Content</label>
+<textarea id="libContent" placeholder="Type or paste your saved information here..."></textarea>
+<button onclick="saveLibrary()">💾 Save to Library</button>
+</section>
+<section>
+<h2>🔎 Search Saved Items</h2>
+<input id="libSearch" placeholder="Search your saved items..." oninput="renderLibrary()">
+<div id="libraryList"></div>
+</section>
+<section id="reader" class="hidden">
+<h2>📖 Saved Item</h2>
+<h3 id="readerTitle"></h3>
+<p class="muted" id="readerCategory"></p>
+<div id="readerContent" style="white-space:pre-wrap;overflow-wrap:anywhere"></div>
+<button class="secondary" onclick="closeReader()">Close</button>
+</section>
+</div>
+
+<section>
+<h2>🔒 Free Mode</h2>
+<p class="notice">No paid API or subscription is connected. Saved items stay in this browser on this device. Clearing browser data may erase them. They are not automatically synced to other devices.</p>
+</section>
+<footer>AI Mini Office · Local storage edition</footer>
+</main>
+
 <script>
-const KEY='ai-mini-office-tasks-v1';
-let tasks=[];
-try{tasks=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(tasks))tasks=[]}catch(e){tasks=[]}
-function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
-function addTask(text,who,priority){
+const TASK_KEY='ai-mini-office-tasks-v1';
+const LIB_KEY='ai-mini-office-library-v1';
+function load(key){
+ try{
+  const data=JSON.parse(localStorage.getItem(key)||'[]');
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+let tasks=load(TASK_KEY);
+let library=load(LIB_KEY);
+
+function showPage(page){
+ ['dashboard','tasksPage','libraryPage'].forEach(id=>{
+  document.getElementById(id).classList.toggle('hidden',id!==page);
+ });
+ if(page==='libraryPage')renderLibrary();
+ if(page==='tasksPage')render();
+}
+function saveTasks(){
+ localStorage.setItem(TASK_KEY,JSON.stringify(tasks));
+ render();
+}
+function addTask(text,who,level){
  const name=(text??document.getElementById('taskName').value).trim();
  const person=who??document.getElementById('assignee').value;
- const level=priority??document.getElementById('priority').value;
+ const priority=level??document.getElementById('priority').value;
  if(!name){alert('Please enter a task first.');return}
- tasks.unshift({id:Date.now()+Math.random(),name,person,priority:level,done:false,created:new Date().toLocaleString()});
- document.getElementById('taskName').value='';document.getElementById('command').value='';save();
+ tasks.unshift({id:Date.now()+Math.random(),name,person,priority,done:false,created:new Date().toLocaleString()});
+ document.getElementById('taskName').value='';
+ document.getElementById('command').value='';
+ saveTasks();
 }
 function quickTask(){
  const text=document.getElementById('command').value.trim();
@@ -94,19 +183,81 @@ function quickTask(){
  else if(/marketing|title|youtube|seo/.test(lower))who='Max';
  addTask(text,who,'Normal');
 }
-function toggle(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save()}
-function removeTask(id){tasks=tasks.filter(t=>t.id!==id);save()}
-function clearDone(){tasks=tasks.filter(t=>!t.done);save()}
+function toggle(id){
+ tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+ saveTasks();
+}
+function removeTask(id){
+ tasks=tasks.filter(t=>t.id!==id);
+ saveTasks();
+}
+function clearDone(){
+ tasks=tasks.filter(t=>!t.done);
+ saveTasks();
+}
+function escapeHtml(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function render(){
  document.getElementById('taskCount').textContent=tasks.length;
  document.getElementById('doneCount').textContent=tasks.filter(t=>t.done).length;
  const el=document.getElementById('tasks');
  if(!tasks.length){el.innerHTML='<div class="empty">No tasks yet. Create your first task above.</div>';return}
- el.innerHTML=tasks.map(t=>`<div class="task"><div><b>${escapeHtml(t.name)}</b><small>${escapeHtml(t.person)} · ${escapeHtml(t.priority)} · ${escapeHtml(t.created)}</small></div><div style="display:flex;gap:6px;align-items:center"><button class="secondary" style="padding:7px 9px;font-size:12px" onclick="toggle(${t.id})">${t.done?'Undo':'Done'}</button><button class="secondary" style="padding:7px 9px;font-size:12px" onclick="removeTask(${t.id})">×</button></div></div>`).join('');
+ el.innerHTML=tasks.map(t=>`
+ <div class="task"><div><b>${escapeHtml(t.name)}</b>
+ <small>${escapeHtml(t.person)} · ${escapeHtml(t.priority)} · ${escapeHtml(t.created)}</small></div>
+ <div class="actions">
+ <button class="secondary" onclick="toggle(${Number(t.id)})">${t.done?'Undo':'Done'}</button>
+ <button class="danger" onclick="removeTask(${Number(t.id)})">×</button>
+ </div></div>`).join('');
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveLibrary(){
+ const title=document.getElementById('libTitle').value.trim();
+ const category=document.getElementById('libCategory').value;
+ const content=document.getElementById('libContent').value.trim();
+ if(!title||!content){alert('Please enter both title and content.');return}
+ library.unshift({id:Date.now()+Math.random(),title,category,content,created:new Date().toLocaleString()});
+ localStorage.setItem(LIB_KEY,JSON.stringify(library));
+ document.getElementById('libTitle').value='';
+ document.getElementById('libContent').value='';
+ renderLibrary();
+ alert('Saved to My AI Library!');
+}
+function renderLibrary(){
+ const q=document.getElementById('libSearch').value.toLowerCase().trim();
+ const filtered=library.filter(item=>
+  [item.title,item.category,item.content].join(' ').toLowerCase().includes(q)
+ );
+ const el=document.getElementById('libraryList');
+ if(!filtered.length){el.innerHTML='<div class="empty">No saved items found.</div>';return}
+ el.innerHTML=filtered.map(item=>`
+ <div class="entry"><div><b>${escapeHtml(item.title)}</b>
+ <small>${escapeHtml(item.category)} · ${escapeHtml(item.created)}</small></div>
+ <div class="actions">
+ <button onclick="openReader(${Number(item.id)})">Open</button>
+ <button class="danger" onclick="deleteLibrary(${Number(item.id)})">Delete</button>
+ </div></div>`).join('');
+}
+function openReader(id){
+ const item=library.find(x=>x.id===id);
+ if(!item)return;
+ document.getElementById('readerTitle').textContent=item.title;
+ document.getElementById('readerCategory').textContent=item.category+' · '+item.created;
+ document.getElementById('readerContent').textContent=item.content;
+ document.getElementById('reader').classList.remove('hidden');
+ document.getElementById('reader').scrollIntoView({behavior:'smooth'});
+}
+function closeReader(){
+ document.getElementById('reader').classList.add('hidden');
+}
+function deleteLibrary(id){
+ if(!confirm('Delete this saved item?'))return;
+ library=library.filter(x=>x.id!==id);
+ localStorage.setItem(LIB_KEY,JSON.stringify(library));
+ closeReader();
+ renderLibrary();
+}
 render();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 </script>
 </body>
 </html>
